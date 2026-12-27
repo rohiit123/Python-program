@@ -1,0 +1,2 @@
+Java,xyz,5000
+Python,abc,4000

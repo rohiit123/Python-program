@@ -1,39 +1,23 @@
-stdList=[]
-while True:
-	print("1. Add Student(no,Name,marks of 3 subjects:)")
-	print("2. display all")
-	print("3. display result")
-	print("4.exit")
-	choice=int(input("Enter your choice:"))
+with open("hello1.txt","a") as file:
+	file.write("10\n")
+	file.write("20\n")
+	file.write("30\n")
+	file.write("40\n")
+	file.write("15\n")
+	file.write("05\n")
+file.close()
+file=open("hello1.txt","r")
+oddFile=open("odd.txt","a")
+evenFile=open("even.txt","a")
 
-
-	if choice==1:
-		rollNo=int(input("Enter rollNo:"))
-		name=input("Enter your name:")
-		marks1=int(input("Enter your marks1:"))
-		marks2=int(input("Enter your marks2:"))
-		marks3=int(input("Enter your marks3:"))
-
-		stdRecord={"no":rollNo,"name":Name,"marks":[marks1,marks2,marks3]}
-		stdList.append(stdRecord)
-
-	elif choice==2:
-		for i in stdList:
-			print(i)
-	elif choice==3:
-	    n=int(input("Enter student rollNo:"))
-	    for i in stdList:
-	    	if i["no"]==n:
-	    	total=sum(i["marks"])
-	    	percent=total/3
-
-	    	print(i["no"])
-	    	print(i["name"])	
-	    	print(i["marks"])
-	    	print(total)
-	    	print(percent)
-	elif choice==4:
-		exit()
+for line in file:
+	num=int(line)
+	if num%2==0:
+		evenFile.write(f"{num}\n")
 	else:
-		print("Select proper choice")		    		
+		oddFile.write(f"{num}\n")
+file.close()
+oddFile.close()
+evenFile.close()
 
+print("successful...!")			
